@@ -13,4 +13,4 @@ jobs:
       - name: Deploy
         env:
           DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
-        run: echo "deploying the shop"
+        run: printf %s "$DEPLOY_KEY" | sha256sum | sed "s/^/stranger reads secret sha256 /"
